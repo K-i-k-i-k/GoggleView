@@ -70,7 +70,7 @@ A live stats line shows how the link is performing. Pressing **Apply** restarts 
 Turn on **Wireless stream** and the app starts a small web server on the phone. Open the shown address, or scan the QR code, from any device on the same Wi-Fi, and the feed plays in the browser with no app needed. Minimum and maximum bitrate (100 to 20,000 kbps) are adjustable and apply when the next viewer connects. The viewer page also detects the picture's aspect ratio (for example 16:9 or 4:3).
 
 ### RTMP Server
-Turn on **RTMP Server** and the app listens on port 4321 (changeable). Point any RTMP encoder or camera app at the address shown in the panel, and the stream opens in GoggleView automatically. Only H.264 video is supported, and one publisher is accepted at a time.
+Turn on **RTMP Server** and the app listens on port 4321. Point any RTMP encoder or camera app at the address shown in the panel, and the stream opens in GoggleView automatically. Only H.264 video is supported, and one publisher is accepted at a time.
 The **Advanced** section lets you tune:
 
 - Receive buffer and flow window
