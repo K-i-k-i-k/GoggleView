@@ -42,7 +42,9 @@ Every push also builds a debug APK in GitHub Actions (see the *build* workflow a
 
 The framing and H.264 parsing are unit tested against real encoder output. **The USB path has not
 yet been tested against real goggles**, so expect rough edges; issues and pull requests with logs
-are welcome. Not yet supported: audio, USB host mode, recording, overlay/telemetry.
+are welcome. The decoder falls back from hardware low-latency to plain hardware to a software decoder, and the
+live-view request is re-sent if the video stalls. Not yet supported: audio, USB host mode,
+recording, network (Wi-Fi/RTMP/WebRTC) inputs, telemetry overlay.
 
 ## License
 

@@ -1,7 +1,10 @@
 package org.opengoggleviewer;
 
 import android.media.MediaCodec;
+import android.media.MediaCodecInfo;
+import android.media.MediaCodecList;
 import android.media.MediaFormat;
+import android.os.Build;
 import android.view.Surface;
 
 import java.io.IOException;
@@ -88,25 +91,63 @@ final class VideoDecoder {
         }
     }
 
+    /** Tries, in order: hardware with low-latency hint, hardware plain, then a software decoder. */
     private void startCodec(int w, int h) {
         releaseCodec();
-        try {
-            MediaFormat fmt = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, h);
-            fmt.setByteBuffer("csd-0", withStartCode(sps));
-            fmt.setByteBuffer("csd-1", withStartCode(pps));
-            fmt.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 2 * 1024 * 1024);
-            fmt.setInteger(MediaFormat.KEY_LOW_LATENCY, 1);
-            fmt.setInteger(MediaFormat.KEY_PRIORITY, 0); // realtime
-            codec = MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_VIDEO_AVC);
-            codec.configure(fmt, surface, null, 0);
-            codec.start();
-            width = w;
-            height = h;
-            callback.onDecoderState("Decoder ready " + w + "x" + h);
-        } catch (IOException | RuntimeException e) {
-            codec = null;
-            callback.onDecoderState("Decoder init failed: " + e.getMessage());
+        String lastError = "no decoder available";
+        for (int attempt = 0; attempt < 3; attempt++) {
+            MediaCodec c = null;
+            try {
+                MediaFormat fmt = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, w, h);
+                fmt.setByteBuffer("csd-0", withStartCode(sps));
+                fmt.setByteBuffer("csd-1", withStartCode(pps));
+                fmt.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 2 * 1024 * 1024);
+                if (attempt == 0) {
+                    fmt.setInteger(MediaFormat.KEY_LOW_LATENCY, 1);
+                    fmt.setInteger(MediaFormat.KEY_PRIORITY, 0); // realtime
+                }
+                String name = null;
+                if (attempt == 2) {
+                    name = findSoftwareDecoder();
+                    if (name == null) break;
+                }
+                c = name == null ? MediaCodec.createDecoderByType(MediaFormat.MIMETYPE_VIDEO_AVC)
+                                 : MediaCodec.createByCodecName(name);
+                c.configure(fmt, surface, null, 0);
+                c.start();
+                codec = c;
+                width = w;
+                height = h;
+                String mode = attempt == 0 ? "hw low-latency" : attempt == 1 ? "hw" : "sw";
+                callback.onDecoderState("Decoder ready " + w + "x" + h + " [" + mode + "]");
+                return;
+            } catch (IOException | RuntimeException e) {
+                lastError = String.valueOf(e.getMessage());
+                if (c != null) {
+                    try { c.release(); } catch (RuntimeException ignored) { }
+                }
+            }
         }
+        codec = null;
+        callback.onDecoderState("Decoder init failed: " + lastError);
+    }
+
+    private static boolean isSoftware(MediaCodecInfo info) {
+        if (Build.VERSION.SDK_INT >= 29) return info.isSoftwareOnly();
+        String n = info.getName();
+        return n.startsWith("OMX.google.") || n.startsWith("c2.android.");
+    }
+
+    private static String findSoftwareDecoder() {
+        for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.ALL_CODECS).getCodecInfos()) {
+            if (info.isEncoder()) continue;
+            for (String type : info.getSupportedTypes()) {
+                if (MediaFormat.MIMETYPE_VIDEO_AVC.equalsIgnoreCase(type) && isSoftware(info)) {
+                    return info.getName();
+                }
+            }
+        }
+        return null;
     }
 
     private static ByteBuffer withStartCode(byte[] nal) {

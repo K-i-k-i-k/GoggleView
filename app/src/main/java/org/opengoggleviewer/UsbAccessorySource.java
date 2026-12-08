@@ -70,6 +70,7 @@ final class UsbAccessorySource {
             while (running) {
                 long frames = parser.videoFrames();
                 if (frames == 0 || frames == lastVideo) {
+                    if (frames > 0) listener.onStatus("Video stalled, re-requesting live view");
                     try {
                         for (byte[] pkt : Protocol.LIVEVIEW_START) out.write(pkt);
                     } catch (IOException e) {
