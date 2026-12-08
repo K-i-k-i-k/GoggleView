@@ -1,49 +1,32 @@
 # GoggleView
 
-Independent reverse-engineering notes and tools for **GoggleView v0.3.2**
-(`mod.goggleview`, versionCode 49), an Android app that connects to the
-**DJI Goggles 3** over USB and shows/re-streams its video.
+A lightweight live-video viewer for DJI Goggles on Android phones and the DJI RC 2.
 
-This repo documents *how the app works*. It does **not** contain the APK,
-decompiled source, DJI firmware or any DJI code. Everything here is original
-documentation and a small clean-room Python implementation of the control
-framing, written from observation of the app's behaviour.
+**Current version:** v0.3.2 (build 49). See [CHANGELOG.md](CHANGELOG.md) for the full history from v0.1.4.
 
-## What is in here
+## Features
 
-| Path | Contents |
-|---|---|
-| `docs/architecture.md` | Package map, components, data flow |
-| `docs/usb-link.md` | USB identifiers |
-| `docs/duml-control.md` | Control channel framing, CRCs, JSON methods |
-| `docs/video-pipeline.md` | NAL splitting, HEVC/H.264 decode, SEI inspection |
-| `docs/outputs.md` | RTMP in, WebRTC out, Wi-Fi source, recording, map |
-| `docs/manifest-and-security.md` | Permissions, signing, integrity check, updater |
-| `docs/open-questions.md` | What was not analysed or is uncertain |
-| `tools/duml.py` | Frame builder/parser + CRC8/CRC16 (clean-room) |
-| `tools/inventory.py` | Prints APK inventory (dex, assets, libs, signer) |
-| `tools/teardown.sh` | Reproduces the decompile with jadx |
-| `tests/test_duml.py` | Round-trip tests for `duml.py` |
+- Live goggles video over USB (H.264 hardware decoding)
+- Wi-Fi Liveview receiver with loss recovery and a performance mode
+- WebRTC wireless stream to any browser on the same network
+- RTMP Server input (H.264)
+- Map Overlay with SAVE MAP
+- Instant Replay and Replay Before Loss
+- Waiting Feed (logo, video, Blink and Retro effects)
+- Goggles Wi-Fi name and password reader
+- In-app update check and release notes
 
-## Summary of findings
+## Repository layout
 
-- Talks to the goggles as a **USB host**: RNDIS-style Ethernet over bulk
-  endpoints, with its own ARP + minimal TCP stack in Java (no root, no VPN).
-- Goggles appear at `192.168.60.2`; the app uses `192.168.60.1`. Default
-  viewer target is `192.168.60.2:9100`.
-- A separate USB interface carries a **DUML-framed JSON control channel**
-  (e.g. `desktop.plugins`).
-- Video is an Annex-B H.265/H.264 byte stream, split into NALs, patched
-  (`HevcFix`), and decoded with `MediaCodec`.
-- Extras: RTMP ingest server, WebRTC re-broadcast (bundled libwebrtc, ARMv7
-  only), Wi-Fi source, MP4 clip recording, offline map, self-update via Zenodo.
+```
+app/src/main/assets/   web panels (WebRTC, RTMP, Wi-Fi), map, viewer page, offline map placeholder
+app/src/main/res/      menu icons, popup background, launcher icon, USB accessory filter
+CHANGELOG.md
+LICENSE
+```
+
+This repository holds the app's resources and documentation. Compiled APKs are not committed (see `.gitignore`).
 
 ## License
 
-Documentation and tools are licensed under
-[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/)
-(`LICENSE`). Note that CC BY is designed for content rather than software; the
-code in `tools/` is small, and you may wish to relicense it under a software
-license if you grow it.
-
-This is an unofficial project, not affiliated with DJI or the GoggleView author.
+Licensed under the [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) license (CC BY 4.0). See [LICENSE](LICENSE).
