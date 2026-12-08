@@ -1,4 +1,4 @@
-# Open Goggle Viewer
+# GoggleView
 
 A small, open-source Android app that shows the live video feed from compatible FPV goggles on your
 phone or tablet over a USB cable.
