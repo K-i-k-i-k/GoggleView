@@ -2,7 +2,7 @@
 
 # GoggleView
 
-**A lightweight live-video viewer for DJI Goggles on DJI RC2 and the DJI RC 2.**
+**A lightweight live-video viewer for DJI Goggles on DJI RC2.**
 
 ![Version](https://img.shields.io/badge/version-0.3.2-blue)
 ![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green)
@@ -36,7 +36,7 @@ GoggleView shows the live video feed from DJI Goggles on an Android device. It i
 
 | Feature | What it does |
 |---|---|
-| **USB live view** | Shows the goggles' video on the DJI RC2 or RC 2 over a USB cable, using hardware H.264 decoding. |
+| **USB live view** | Shows the goggles' video on the DJI RC2 over a USB cable, using hardware H.264 decoding. |
 | **Wi-Fi Liveview** | Receives the video wirelessly from DJI Goggles 3, with packet-loss recovery and a selectable performance mode. |
 | **WebRTC wireless stream** | Shares the feed to any browser on the same Wi-Fi network, by address or QR code. |
 | **RTMP Server** | Accepts an H.264 RTMP stream from another device and plays it in the app. |
@@ -107,7 +107,7 @@ Before streaming, the app can free memory by stopping background apps, while lea
 | Item | Details |
 |---|---|
 | Android | 8.0 (API 26) or newer |
-| Devices | DJI RC2 and the DJI RC 2 |
+| Devices | DJI RC2 |
 | Goggles (USB live view) | DJI Goggles 2, Goggles 3, Goggles N3, Goggles Integra |
 | Goggles (Wi-Fi Liveview) | DJI Goggles 3 |
 | CPU | armeabi-v7a (32-bit) |
