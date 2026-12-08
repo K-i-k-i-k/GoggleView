@@ -160,7 +160,7 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 First public build.
 
 ### Added
-- Lightweight live-video viewer for DJI Goggles (V1, V2, Goggles 2, Goggles 3, N3, Integra, Racing Edition) over a USB accessory connection, running on phones and DJI RC 2.
+- Lightweight live-video viewer for DJI Goggles over a USB accessory connection, running on phones and DJI RC 2.
 - Hardware H.264 decoding with automatic IDR re-sync.
 - **WebRTC wireless stream**: share the feed to a browser on the same Wi-Fi by address or QR code, with minimum and maximum bitrate settings.
-- 32-bit (armeabi-v7a) and 64-bit (arm64-v8a) build.
+- 32-bit (armeabi-v7a).
