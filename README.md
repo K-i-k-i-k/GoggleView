@@ -25,6 +25,7 @@
 - [Permissions](#permissions)
 - [Repository layout](#repository-layout)
 - [Changelog](#changelog)
+- [Support the project](#support-the-project)
 - [Disclaimer](#disclaimer)
 - [License](#license)
 
