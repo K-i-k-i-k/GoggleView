@@ -143,7 +143,7 @@ See [CHANGELOG.md](CHANGELOG.md) for the complete history from v0.1.4.
 
 GoggleView is free and developed in spare time. If it is useful to you and you would like to support its development, you can do so here:
 
-<img width="360" height="360" alt="kikik_sociabuzz_qr_with_logo" src="https://github.com/user-attachments/assets/a0c8faef-6d46-45cf-96e2-7238504f16e3" />
+<img width="180" height="180" alt="kikik_sociabuzz_qr_with_logo" src="https://github.com/user-attachments/assets/05601499-fc23-4abd-be2f-06cdc3d8b5b3" />
 
 **[sociabuzz.com/msf_kikik/tribe](https://sociabuzz.com/msf_kikik/tribe)**
 
