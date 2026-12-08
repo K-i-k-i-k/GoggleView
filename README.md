@@ -1,13 +1,12 @@
 # GoggleView
 
-A small, open-source Android app that shows the live video feed from compatible FPV goggles on your
-phone or tablet over a USB cable.
+A small, open-source Android app that shows the live video feed from compatible FPV goggles on DJI RC2 over a USB cable.
 
 > **Not affiliated with DJI.** This project contains no DJI code or assets. See [DISCLAIMER.md](DISCLAIMER.md).
 
 ## How it works
 
-1. The goggles connect to the phone in USB *accessory* mode, which launches the app.
+1. The goggles connect to the RC2 in USB *accessory* mode, which launches the app.
 2. The app opens the accessory and sends a start-of-live-view request.
 3. The goggles reply with a stream of containers:
 
