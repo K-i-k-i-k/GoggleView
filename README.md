@@ -139,6 +139,14 @@ This repository contains the app's resources and documentation. Compiled APKs ar
 
 See [CHANGELOG.md](CHANGELOG.md) for the complete history from v0.1.4.
 
+## Support the project
+
+GoggleView is free and developed in spare time. If it is useful to you and you would like to support its development, you can do so here:
+
+**[sociabuzz.com/msf_kikik/tribe](https://sociabuzz.com/msf_kikik/tribe)**
+
+Support is entirely optional and does not unlock any features. Thank you!
+
 ## Disclaimer
 
 - **Not affiliated with DJI.** GoggleView is an independent project. It is not a DJI product and is not made, authorized, endorsed, sponsored or supported by SZ DJI Technology Co., Ltd. or its affiliates.
