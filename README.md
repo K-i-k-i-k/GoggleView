@@ -46,4 +46,6 @@ are welcome. Not yet supported: audio, USB host mode, recording, overlay/telemet
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0), see [LICENSE](LICENSE).
+You may share and adapt this project, including commercially, as long as you give appropriate credit,
+provide a link to the license, and indicate if changes were made.

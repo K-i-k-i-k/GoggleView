@@ -7,7 +7,7 @@ sponsored, or endorsed by SZ DJI Technology Co., Ltd. or any of its affiliates (
   appear in this repository only to describe hardware compatibility (nominative use).
 - This repository contains **no DJI property**: no DJI source code, firmware, SDK, libraries, apps,
   logos, icons, or other assets. All code and artwork here was written for this project and is
-  released under the MIT License.
+  released under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
 - The app only reads a video stream that the goggles send over USB and displays it. It does not
   modify, flash, unlock, or alter the goggles or their firmware in any way.
 - Interoperability information (the USB accessory identity and stream framing) comes from observing
