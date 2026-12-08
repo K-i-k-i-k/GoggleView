@@ -2,7 +2,7 @@
 
 # GoggleView
 
-**A lightweight live-video viewer for DJI Goggles on Android phones and the DJI RC 2.**
+**A lightweight live-video viewer for DJI Goggles on DJI RC2 and the DJI RC 2.**
 
 ![Version](https://img.shields.io/badge/version-0.3.2-blue)
 ![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green)
@@ -36,11 +36,11 @@ GoggleView shows the live video feed from DJI Goggles on an Android device. It i
 
 | Feature | What it does |
 |---|---|
-| **USB live view** | Shows the goggles' video on the phone or RC 2 over a USB cable, using hardware H.264 decoding. |
+| **USB live view** | Shows the goggles' video on the DJI RC2 or RC 2 over a USB cable, using hardware H.264 decoding. |
 | **Wi-Fi Liveview** | Receives the video wirelessly from DJI Goggles 3, with packet-loss recovery and a selectable performance mode. |
 | **WebRTC wireless stream** | Shares the feed to any browser on the same Wi-Fi network, by address or QR code. |
 | **RTMP Server** | Accepts an H.264 RTMP stream from another device and plays it in the app. |
-| **Map Overlay** | Shows the aircraft and phone position on a map above the video, with a SAVE MAP option. |
+| **Map Overlay** | Shows the aircraft and DJI RC2 position on a map above the video, with a SAVE MAP option. |
 | **Instant Replay** | Replays the last seconds of the feed and saves the clip. |
 | **Replay Before Loss** | Automatically saves the moments before the live feed is lost. |
 | **Waiting Feed** | Shows your own logo or video, with Blink or Retro effects, while no live video is available. |
@@ -53,7 +53,7 @@ GoggleView shows the live video feed from DJI Goggles on an Android device. It i
 ## How it works
 
 ### USB live view
-The goggles present themselves to the phone as a USB accessory. After you allow USB access, GoggleView reads the video data from the cable, detects the stream's key frames and feeds the stream to the device's hardware H.264 decoder. If the decoder loses sync, it waits for the next key frame before continuing, so the picture recovers on its own.
+The goggles present themselves to the DJI RC2 as a USB accessory. After you allow USB access, GoggleView reads the video data from the cable, detects the stream's key frames and feeds the stream to the device's hardware H.264 decoder. If the decoder loses sync, it waits for the next key frame before continuing, so the picture recovers on its own.
 
 ### Wi-Fi Liveview
 With DJI Goggles 3, you can use the goggles' Share Liveview to Mobile Device over Wi-Fi. GoggleView connects to the goggles' hotspot, receives the video as network packets and rebuilds the frames. When packets are lost, it asks the goggles to resend them.
@@ -67,7 +67,7 @@ The **Wi-Fi performance mode** panel lets you trade delay against smoothness:
 A live stats line shows how the link is performing. Pressing **Apply** restarts the app so every setting takes effect. While using Share Liveview over Wi-Fi, some USB-only features are not available; the app warns you about this.
 
 ### WebRTC wireless stream
-Turn on **Wireless stream** and the app starts a small web server on the phone. Open the shown address, or scan the QR code, from any device on the same Wi-Fi, and the feed plays in the browser with no app needed. Minimum and maximum bitrate (100 to 20,000 kbps) are adjustable and apply when the next viewer connects. The viewer page also detects the picture's aspect ratio (for example 16:9 or 4:3).
+Turn on **Wireless stream** and the app starts a small web server on the DJI RC2. Open the shown address, or scan the QR code, from any device on the same Wi-Fi, and the feed plays in the browser with no app needed. Minimum and maximum bitrate (100 to 20,000 kbps) are adjustable and apply when the next viewer connects. The viewer page also detects the picture's aspect ratio (for example 16:9 or 4:3).
 
 ### RTMP Server
 Turn on **RTMP Server** and the app listens on port 4321. Point any RTMP encoder or camera app at the address shown in the panel, and the stream opens in GoggleView automatically. Only H.264 video is supported, and one publisher is accepted at a time.
@@ -80,7 +80,7 @@ The **Advanced** section lets you tune:
 - Wi-Fi performance mode and Auto startup
 
 ### Map Overlay
-The map is drawn on top of the video and uses OpenStreetMap data, with a small offline placeholder map so it can start without a download. It waits for the aircraft's home point, then shows the aircraft track and your phone's position (location permission required). Controls include Center, Track, Phone position, Replay and a **Transparency** slider; double-tap toggles the full-screen map.
+The map is drawn on top of the video and uses OpenStreetMap data, with a small offline placeholder map so it can start without a download. It waits for the aircraft's home point, then shows the aircraft track and your DJI RC2's position (location permission required). Controls include Center, Track, DJI RC2 position, Replay and a **Transparency** slider; double-tap toggles the full-screen map.
 **SAVE MAP** stores the current coordinates together with the last 28 seconds of replay while the live feed keeps running. **DISCARD** only cancels, so you can press SAVE MAP again. Saved data is erased when you exit the app.
 
 ### Instant Replay and Replay Before Loss
@@ -88,13 +88,13 @@ GoggleView keeps a rolling buffer of the most recent video. **Instant Replay** p
 **Replay Before Loss** watches for the goggles' no-signal banner and standby picture. When the live feed is lost, it saves the clip from just before the loss, and you can export the last clip to Downloads. The clip is only saved once the app no longer receives a live feed from the aircraft.
 
 ### Waiting Feed
-While no live video is available, the screen shows what you choose: a custom logo (size adjustable with a slider) or a looping video from your phone, optionally with Blink or Retro screen effects. It has its own on/off checkbox.
+While no live video is available, the screen shows what you choose: a custom logo (size adjustable with a slider) or a looping video from your DJI RC2, optionally with Blink or Retro screen effects. It has its own on/off checkbox.
 
 ### Goggles Wi-Fi reader
 Over the USB link, GoggleView asks the goggles for their Wi-Fi name and password and shows them, so you can copy the password and connect for Wi-Fi Liveview.
 
 ### Wi-Fi diagnostic report
-Creates a shareable report with phone and Android details, the Wi-Fi link (SSID, signal, speed, frequency), DHCP information, network validation state, live receive counters and your current Wi-Fi Liveview settings.
+Creates a shareable report with DJI RC2 and Android details, the Wi-Fi link (SSID, signal, speed, frequency), DHCP information, network validation state, live receive counters and your current Wi-Fi Liveview settings.
 
 ### RAM cleaner
 Before streaming, the app can free memory by stopping background apps, while leaving screen-recording and gallery tools running.
@@ -107,19 +107,19 @@ Before streaming, the app can free memory by stopping background apps, while lea
 | Item | Details |
 |---|---|
 | Android | 8.0 (API 26) or newer |
-| Devices | Android phones and the DJI RC 2 |
+| Devices | DJI RC2 and the DJI RC 2 |
 | Goggles (USB live view) | DJI Goggles 2, Goggles 3, Goggles N3, Goggles Integra |
 | Goggles (Wi-Fi Liveview) | DJI Goggles 3 |
 | CPU | armeabi-v7a (32-bit) |
 
-Product names are used only to describe compatibility. Actual results depend on goggles firmware, the phone and the Wi-Fi environment.
+Product names are used only to describe compatibility. Actual results depend on goggles firmware, the DJI RC2 and the Wi-Fi environment.
 
 ## Permissions
 
 | Permission | Why it is needed |
 |---|---|
 | Internet, network and Wi-Fi state | WebRTC, RTMP, Wi-Fi Liveview, update checks and map tiles |
-| Fine and coarse location | Showing the phone's position on the map |
+| Fine and coarse location | Showing the DJI RC2's position on the map |
 | Network state change | Keeping the connection to the goggles' hotspot |
 | Request install packages | Installing updates from inside the app |
 | Query all packages and kill background processes | RAM cleaner |
