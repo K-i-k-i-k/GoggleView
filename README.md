@@ -143,6 +143,8 @@ See [CHANGELOG.md](CHANGELOG.md) for the complete history from v0.1.4.
 
 GoggleView is free and developed in spare time. If it is useful to you and you would like to support its development, you can do so here:
 
+<img width="720" height="720" alt="image" src="https://github.com/user-attachments/assets/60e76346-b916-4dec-a369-79fe86c48749" />
+
 **[sociabuzz.com/msf_kikik/tribe](https://sociabuzz.com/msf_kikik/tribe)**
 
 Support is entirely optional and does not unlock any features. Thank you!
