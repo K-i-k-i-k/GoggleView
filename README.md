@@ -108,9 +108,9 @@ Before streaming, the app can free memory by stopping background apps, while lea
 |---|---|
 | Android | 8.0 (API 26) or newer |
 | Devices | Android phones and the DJI RC 2 |
-| Goggles (USB live view) | DJI FPV Goggles V1, V2, DJI Goggles 2, Goggles 3, Goggles N3, Goggles Integra, Goggles Racing Edition |
+| Goggles (USB live view) | DJI Goggles 2, Goggles 3, Goggles N3, Goggles Integra |
 | Goggles (Wi-Fi Liveview) | DJI Goggles 3 |
-| CPU | armeabi-v7a (32-bit) and arm64-v8a (64-bit) builds |
+| CPU | armeabi-v7a (32-bit) |
 
 Product names are used only to describe compatibility. Actual results depend on goggles firmware, the phone and the Wi-Fi environment.
 
