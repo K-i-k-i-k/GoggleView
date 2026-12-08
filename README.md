@@ -1,8 +1,8 @@
 <div align="center">
 
-<img width="510" height="285" alt="Screenshot 2026-12-09 022105" src="https://github.com/user-attachments/assets/fd94a142-cb58-494a-9fa7-d54a60abe05b" />
-
 # GoggleView
+
+<img width="510" height="285" alt="Screenshot 2026-12-09 022105" src="https://github.com/user-attachments/assets/fd94a142-cb58-494a-9fa7-d54a60abe05b" />
 
 **A lightweight live-video viewer for DJI Goggles on DJI RC2.**
 
