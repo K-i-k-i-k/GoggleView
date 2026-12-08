@@ -1,4 +1,4 @@
-# GoggleView Teardown
+# GoggleView
 
 Independent reverse-engineering notes and tools for **GoggleView v0.3.2**
 (`mod.goggleview`, versionCode 49), an Android app that connects to the
@@ -24,14 +24,6 @@ framing, written from observation of the app's behaviour.
 | `tools/inventory.py` | Prints APK inventory (dex, assets, libs, signer) |
 | `tools/teardown.sh` | Reproduces the decompile with jadx |
 | `tests/test_duml.py` | Round-trip tests for `duml.py` |
-
-## Quick start
-
-```bash
-python3 tools/inventory.py path/to/GoggleView_v0.3.2.apk
-bash tools/teardown.sh path/to/GoggleView_v0.3.2.apk out/   # needs jadx
-python3 -m unittest discover -s tests
-```
 
 ## Summary of findings
 
