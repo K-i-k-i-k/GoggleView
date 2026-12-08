@@ -6,6 +6,16 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.app.AlertDialog;
+import android.text.InputType;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.os.Environment;
+import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.hardware.usb.UsbAccessory;
@@ -32,7 +42,10 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
     private SurfaceView surfaceView;
     private TextView statusView;
     private VideoDecoder decoder;
-    private UsbAccessorySource source;
+    private VideoSource source;
+    private final Mp4Recorder recorder = new Mp4Recorder();
+    private SharedPreferences prefs;
+    private Button recButton, modeButton;
     private long lastStatsMs;
     private long bytesWindow;
     private boolean receiversRegistered;
@@ -70,6 +83,17 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
         statusView.setPadding(24, 12, 24, 12);
         statusView.setTextSize(13);
         root.addView(statusView, new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START));
+        LinearLayout bar = new LinearLayout(this);
+        bar.setOrientation(LinearLayout.HORIZONTAL);
+        recButton = new Button(this);
+        recButton.setOnClickListener(v -> toggleRecording());
+        modeButton = new Button(this);
+        modeButton.setOnClickListener(v -> chooseSource());
+        bar.addView(modeButton);
+        bar.addView(recButton);
+        root.addView(bar, new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END));
+        prefs = getSharedPreferences("settings", MODE_PRIVATE);
+        refreshButtons();
         setContentView(root);
 
         decoder = new VideoDecoder(msg -> setStatus(msg));
@@ -87,7 +111,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
             registerReceiver(receiver, f);
         }
         receiversRegistered = true;
-        if (source == null) findAndRequest();
+        if (source == null) startSource();
     }
 
     @Override protected void onPause() {
@@ -97,6 +121,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
             receiversRegistered = false;
         }
         disconnect();
+        stopRecording();
     }
 
     @Override protected void onDestroy() {
@@ -107,7 +132,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
     @Override protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
-        if (source == null) findAndRequest();
+        if (source == null) startSource();
     }
 
     private void hideSystemBars() {
@@ -142,30 +167,112 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
         }
     }
 
-    private void connect() {
-        if (source != null) return;
-        UsbAccessory acc = firstAccessory();
-        if (acc == null) return;
+    private boolean networkMode() { return "net".equals(prefs.getString("mode", "usb")); }
+
+    private void startSource() {
+        if (networkMode()) connectNetwork(); else findAndRequest();
+    }
+
+    private SourceListener makeListener(final VideoSource[] self) {
         lastStatsMs = System.currentTimeMillis();
         bytesWindow = 0;
-        final UsbAccessorySource[] self = new UsbAccessorySource[1];
-        source = self[0] = new UsbAccessorySource(usb, acc, new UsbAccessorySource.Listener() {
+        return new SourceListener() {
             @Override public void onStatus(String m) { setStatus(m); }
             @Override public void onVideo(byte[] b, int o, int l) {
                 decoder.onVideo(b, o, l);
+                recorder.onVideo(b, o, l);
                 long now = System.currentTimeMillis();
                 bytesWindow += l;
                 if (now - lastStatsMs >= 2000) {
                     double mbps = bytesWindow * 8.0 / ((now - lastStatsMs) * 1000.0);
-                    setStatus(String.format(Locale.US, "LIVE  %.1f Mbit/s  dropped %d",
-                            mbps, decoder.dropped()));
+                    setStatus(String.format(Locale.US, "%s  %.1f Mbit/s  dropped %d",
+                            recorder.isRecording() ? "REC" : "LIVE", mbps, decoder.dropped()));
                     lastStatsMs = now;
                     bytesWindow = 0;
                 }
             }
             @Override public void onClosed() { ui.post(() -> { if (source == self[0]) source = null; }); }
-        });
+        };
+    }
+
+    private void connectNetwork() {
+        if (source != null) return;
+        String host = prefs.getString("host", "192.168.1.2");
+        int port = prefs.getInt("port", 9100);
+        final VideoSource[] self = new VideoSource[1];
+        source = self[0] = new TcpSource(host, port, makeListener(self));
         source.start();
+    }
+
+    private void connect() {
+        if (source != null) return;
+        UsbAccessory acc = firstAccessory();
+        if (acc == null) return;
+        final VideoSource[] self = new VideoSource[1];
+        source = self[0] = new UsbAccessorySource(usb, acc, makeListener(self));
+        source.start();
+    }
+
+    private void chooseSource() {
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        input.setText(prefs.getString("host", "192.168.1.2") + ":" + prefs.getInt("port", 9100));
+        new AlertDialog.Builder(this)
+                .setTitle("Video source")
+                .setMessage("USB: goggles connected by cable.\nNetwork: H.264 over TCP, as host:port.")
+                .setView(input)
+                .setPositiveButton("Use network", (d, w) -> {
+                    String t = input.getText().toString().trim();
+                    int i = t.lastIndexOf(':');
+                    try {
+                        String host = i > 0 ? t.substring(0, i) : t;
+                        int port = i > 0 ? Integer.parseInt(t.substring(i + 1)) : 9100;
+                        prefs.edit().putString("mode", "net").putString("host", host).putInt("port", port).apply();
+                    } catch (NumberFormatException e) {
+                        setStatus("Invalid address");
+                        return;
+                    }
+                    switchSource();
+                })
+                .setNeutralButton("Use USB", (d, w) -> {
+                    prefs.edit().putString("mode", "usb").apply();
+                    switchSource();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    private void switchSource() {
+        disconnect();
+        refreshButtons();
+        startSource();
+    }
+
+    private void refreshButtons() {
+        modeButton.setText(networkMode() ? "NET" : "USB");
+        recButton.setText(recorder.isRecording() ? "STOP" : "REC");
+    }
+
+    private void toggleRecording() {
+        if (recorder.isRecording()) {
+            stopRecording();
+        } else {
+            File dir = getExternalFilesDir(Environment.DIRECTORY_MOVIES);
+            if (dir == null) { setStatus("No storage available"); return; }
+            //noinspection ResultOfMethodCallIgnored
+            dir.mkdirs();
+            String name = "OpenGoggleViewer_" + new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(new Date()) + ".mp4";
+            recorder.start(new File(dir, name));
+            setStatus("Recording armed, waiting for a keyframe -> " + name);
+        }
+        refreshButtons();
+    }
+
+    private void stopRecording() {
+        if (!recorder.isRecording()) return;
+        File f = recorder.stop();
+        setStatus(f != null ? "Saved " + f.getAbsolutePath() : "Nothing recorded");
+        if (recButton != null) refreshButtons();
     }
 
     private void disconnect() {

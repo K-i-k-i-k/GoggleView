@@ -10,25 +10,19 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 
 /** Reads the goggles' video stream from an already-permitted USB accessory on a background thread. */
-final class UsbAccessorySource {
-    interface Listener {
-        void onStatus(String message);
-        void onVideo(byte[] buf, int off, int len);
-        void onClosed();
-    }
-
+final class UsbAccessorySource implements VideoSource {
     private static final int READ_SIZE = 16 * 1024;
     private static final long RETRIGGER_MS = 2000;
 
     private final UsbManager manager;
     private final UsbAccessory accessory;
-    private final Listener listener;
+    private final SourceListener listener;
     private final FrameParser parser;
     private volatile boolean running;
     private Thread thread;
     private ParcelFileDescriptor pfd;
 
-    UsbAccessorySource(UsbManager manager, UsbAccessory accessory, Listener listener) {
+    UsbAccessorySource(UsbManager manager, UsbAccessory accessory, SourceListener listener) {
         this.manager = manager;
         this.accessory = accessory;
         this.listener = listener;
@@ -40,13 +34,13 @@ final class UsbAccessorySource {
 
     FrameParser parser() { return parser; }
 
-    void start() {
+    @Override public void start() {
         running = true;
         thread = new Thread(this::run, "usb-accessory-reader");
         thread.start();
     }
 
-    void stop() {
+    @Override public void stop() {
         running = false;
         closeQuietly();
         if (thread != null) thread.interrupt();
