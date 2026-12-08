@@ -14,7 +14,7 @@ framing, written from observation of the app's behaviour.
 | Path | Contents |
 |---|---|
 | `docs/architecture.md` | Package map, components, data flow |
-| `docs/usb-link.md` | USB identifiers, RNDIS-over-bulk link, user-space TCP stack |
+| `docs/usb-link.md` | USB identifiers |
 | `docs/duml-control.md` | Control channel framing, CRCs, JSON methods |
 | `docs/video-pipeline.md` | NAL splitting, HEVC/H.264 decode, SEI inspection |
 | `docs/outputs.md` | RTMP in, WebRTC out, Wi-Fi source, recording, map |
@@ -37,13 +37,6 @@ framing, written from observation of the app's behaviour.
   (`HevcFix`), and decoded with `MediaCodec`.
 - Extras: RTMP ingest server, WebRTC re-broadcast (bundled libwebrtc, ARMv7
   only), Wi-Fi source, MP4 clip recording, offline map, self-update via Zenodo.
-
-## Scope and respect for the original work
-
-GoggleView is someone else's project. These notes are for interoperability,
-learning and documentation. Please don't redistribute the APK or its
-decompiled code from this repo, and don't use the notes to strip attribution,
-the signature check from the original app.
 
 ## License
 
