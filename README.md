@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="2546" height="1424" alt="Screenshot 2026-12-09 022105" src="https://github.com/user-attachments/assets/9503eb9f-207d-43d4-9220-1e40a154f996" />
+<img width="1280" height="720" alt="Screenshot 2026-12-09 022105" src="https://github.com/user-attachments/assets/9503eb9f-207d-43d4-9220-1e40a154f996" />
 
 # GoggleView
 
