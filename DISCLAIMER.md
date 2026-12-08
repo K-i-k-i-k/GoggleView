@@ -1,18 +1,8 @@
-# Disclaimer
+## Disclaimer
 
-**Open Goggle Viewer is an independent, community project. It is not affiliated with, authorized,
-sponsored, or endorsed by SZ DJI Technology Co., Ltd. or any of its affiliates ("DJI").**
-
-- "DJI", "DJI Goggles", and related product names are trademarks of their respective owners. They
-  appear in this repository only to describe hardware compatibility (nominative use).
-- This repository contains **no DJI property**: no DJI source code, firmware, SDK, libraries, apps,
-  logos, icons, or other assets. All code and artwork here was written for this project and is
-  released under the Creative Commons Attribution 4.0 International license (CC BY 4.0).
-- The app only reads a video stream that the goggles send over USB and displays it. It does not
-  modify, flash, unlock, or alter the goggles or their firmware in any way.
-- Interoperability information (the USB accessory identity and stream framing) comes from observing
-  how the hardware behaves on the wire. The two start-up byte sequences in `Protocol.java` are opaque
-  constants kept for compatibility.
-- Use at your own risk. Check that using this software with your equipment is permitted where you
-  live and fly. The authors accept no liability for damage, data loss, warranty impact, or regulatory
-  issues. Do not rely on a phone screen for flight safety; follow local drone regulations.
+- **Not affiliated with DJI.** GoggleView is an independent project. It is not a DJI product and is not made, authorized, endorsed, sponsored or supported by SZ DJI Technology Co., Ltd. or its affiliates.
+- **Trademarks.** DJI, DJI Goggles, DJI RC and related names and logos are trademarks of their respective owners. They are used here only to identify compatible hardware.
+- **Use at your own risk.** The software is provided "as is", without warranty of any kind. The authors are not liable for any damage, data loss, loss of equipment or injury arising from its use.
+- **Not a safety tool.** GoggleView is a convenience viewer. Video can be delayed, freeze or drop, and the map can be inaccurate or unavailable. Do not rely on it for flight safety, navigation or decision-making. Always keep visual line of sight and use the official DJI app and equipment for flight-critical information.
+- **Warranty.** Using third-party software with your equipment may affect your warranty or support eligibility. Check the manufacturer's terms.
+- **Laws and privacy.** You are responsible for following local drone, aviation, recording and privacy laws, including when you save or share video and location data.
