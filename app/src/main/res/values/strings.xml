@@ -1,3 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Open Goggle Viewer</string>
+<string name="app_name">GoggleView</string>
+<string name="app_title">GoggleView</string>
+<string name="mod_credit"></string>
 </resources>
