@@ -8,7 +8,7 @@
 ![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green)
 ![License](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey)
 
-<img width="510" height="285" img src="Docs/Images/main menu.jpg" />
+<img width="510" height="285" img src="Images/main menu.jpg" />
 
 </div>
 
