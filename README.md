@@ -47,8 +47,7 @@ GoggleView shows the live video feed from DJI Goggles on an Android device. It i
 | **Instant Replay** | Replays the last seconds of the feed and saves the clip. |
 | **Replay Before Loss** | Automatically saves the moments before the live feed is lost. |
 | **Waiting Feed** | Shows your own logo or video, with Blink or Retro effects, while no live video is available. |
-| **Goggles Wi-Fi reader** | Reads the goggles' Wi-Fi name and password over USB, with a copy button. |
-| **Wi-Fi diagnostic report** | Collects connection and receive statistics to help troubleshoot Wi-Fi problems. |
+| **Lens Feed** | Lens Feed is a set of picture adjustments applied to the live video. |
 | **RAM cleaner** | Frees memory before streaming by stopping background apps. |
 | **Updates and release notes** | Checks for new builds, downloads them and shows what's new. |
 | **GoggleView-R link** | Stats, RTMP Server and Map Overlay stay in sync with the companion app GoggleView-R. |
@@ -93,11 +92,8 @@ GoggleView keeps a rolling buffer of the most recent video. **Instant Replay** p
 ### Waiting Feed
 While no live video is available, the screen shows what you choose: a custom logo (size adjustable with a slider) or a looping video from your DJI RC2, optionally with Blink or Retro screen effects. It has its own on/off checkbox.
 
-### Goggles Wi-Fi reader
-Over the USB link, GoggleView asks the goggles for their Wi-Fi name and password and shows them, so you can copy the password and connect for Wi-Fi Liveview.
-
-### Wi-Fi diagnostic report
-Creates a shareable report with DJI RC2 and Android details, the Wi-Fi link (SSID, signal, speed, frequency), DHCP information, network validation state, live receive counters and your current Wi-Fi Liveview settings.
+### Lens Feed
+Lens Feed is a set of picture adjustments applied to the live video before it is shown on screen. It fixes the two things that usually look wrong with a wide-angle FPV/action-camera feed: the wrong aspect ratio and the fisheye distortion. It also adds a highlight-tone adjustment.
 
 ### RAM cleaner
 Before streaming, the app can free memory by stopping background apps, while leaving screen-recording and gallery tools running.
