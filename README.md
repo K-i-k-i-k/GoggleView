@@ -101,6 +101,9 @@ Before streaming, the app can free memory by stopping background apps, while lea
 ### Updates and release notes
 **Check Updates** looks for a newer build, downloads it and starts the install (you must allow GoggleView to install apps). **Release Notes** shows what changed in the installed version.
 
+### GoggleView-R link
+The companion app for GoggleView. It finds GoggleView on your network, links up with it and sends your goggles' live video across. Check [GoggleView-R.](https://github.com/K-i-k-i-k/GoggleView-R)
+
 ## Compatibility
 
 | Item | Details |
