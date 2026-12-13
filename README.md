@@ -50,7 +50,7 @@ GoggleView shows the live video feed from DJI Goggles on an Android device. It i
 | **Lens Feed** | Lens Feed is a set of picture adjustments applied to the live video. |
 | **RAM cleaner** | Frees memory before streaming by stopping background apps. |
 | **Updates and release notes** | Checks for new builds, downloads them and shows what's new. |
-| **GoggleView-R link** | Stats, RTMP Server and Map Overlay stay in sync with the companion app GoggleView-R. |
+| [**GoggleView-R link**](https://github.com/K-i-k-i-k/GoggleView-R) | Stats, RTMP Server and Map Overlay stay in sync with the companion app GoggleView-R. |
 
 ## How it works
 
