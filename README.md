@@ -4,7 +4,7 @@
 
 **A lightweight live-video viewer for DJI Goggles on DJI RC2.**
 
-![Version](https://img.shields.io/badge/version-0.3.2-blue)
+![Version](https://img.shields.io/badge/version-0.3.4-blue)
 ![Platform](https://img.shields.io/badge/platform-Android%208.0%2B-green)
 ![License](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey)
 
